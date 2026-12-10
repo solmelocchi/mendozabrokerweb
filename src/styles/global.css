@@ -118,6 +118,7 @@ p { margin: 0; }
   font: 600 0.6875rem/1 var(--f-texto); letter-spacing: .02em; text-transform: none;
   color: var(--pendiente); background: var(--pendiente-fondo);
   border: 1px dashed #e0b36a; border-radius: 6px; padding: 4px 6px; vertical-align: middle;
+  justify-self: start; width: max-content; max-width: 100%;
 }
 
 /* Aparición progresiva al hacer scroll */

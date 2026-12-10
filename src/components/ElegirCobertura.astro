@@ -16,7 +16,7 @@ const bajadas = {
 };
 let inicial = base + '.';
 if (c.modo === 'planes') inicial = `${base} con plan ${c.planes[1].nombre}.`;
-if (c.modo === 'armar') inicial = `${base}. Me interesa: ${c.opciones[0].nombre.toLowerCase()}.`;
+if (c.modo === 'armar') inicial = `${base}. Me interesa: ${c.opciones[0].nombre.charAt(0).toLowerCase() + c.opciones[0].nombre.slice(1)}.`;
 if (c.modo === 'perfiles') inicial = c.perfiles[0].mensaje;
 ---
 <section class="seccion elegir" id="elegir" aria-labelledby="elegir-titulo">
@@ -137,15 +137,15 @@ if (c.modo === 'perfiles') inicial = c.perfiles[0].mensaje;
   .segun { font-size: 0.8125rem; font-weight: 600; color: var(--marino); }
 
   /* Armar */
-  .opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s2); }
+  .opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s2); }
   .opcion { position: relative; cursor: pointer; }
   .opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .opcion__caja { display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); min-height: 80px; background: #fff; border: 2px solid transparent; border-radius: var(--r-md); box-shadow: var(--sombra-1); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .opcion__caja { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: var(--s2); height: 100%; min-height: 140px; padding: var(--s3); background: #fff; border: 2px solid transparent; border-radius: var(--r-md); box-shadow: var(--sombra-1); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
   .opcion:hover .opcion__caja { transform: translateY(-2px); box-shadow: 0 16px 28px -20px rgba(17, 40, 63, .45); }
   .opcion__ico { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--verde-suave); color: var(--verde); transition: background-color .2s ease, color .2s ease; }
   .opcion__ico :global(svg) { width: 24px; height: 24px; }
-  .opcion__nombre { font: 700 1rem/1.3 var(--f-display); color: var(--marino); }
-  .opcion__check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #c9d3dc; display: grid; place-items: center; color: transparent; transition: all .2s ease; }
+  .opcion__nombre { grid-column: 1 / -1; align-self: end; font: 700 1.0625rem/1.3 var(--f-display); color: var(--marino); text-wrap: balance; }
+  .opcion__check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c9d3dc; display: grid; place-items: center; color: transparent; transition: all .2s ease; }
   .opcion__check :global(svg) { width: 14px; height: 14px; stroke-width: 3; }
   .opcion input:checked + .opcion__caja { border-color: var(--verde); }
   .opcion input:checked + .opcion__caja .opcion__ico { background: var(--verde); color: #fff; }
@@ -182,7 +182,9 @@ if (c.modo === 'perfiles') inicial = c.perfiles[0].mensaje;
     .elegir__pie { grid-template-columns: 1fr; padding: var(--s3); }
     .elegir__acc { justify-items: stretch; max-width: none; }
     .elegir__datos { text-align: left; }
-    .opciones { grid-template-columns: 1fr; }
+    .opciones { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .opcion__caja { min-height: 124px; padding: var(--s2); }
+    .opcion__nombre { font-size: 0.9375rem; }
     .tabla-planes { margin-inline: calc(var(--gutter) * -1); border-radius: 0; }
     .tabla-planes table { min-width: 520px; }
   }
@@ -206,7 +208,7 @@ if (c.modo === 'perfiles') inicial = c.perfiles[0].mensaje;
         form.querySelectorAll<HTMLElement>('[data-col]').forEach((c) => c.classList.toggle('activo', c.dataset.col === col && c.tagName !== 'INPUT'));
       }
       if (modo === 'armar') {
-        const sel = [...form.querySelectorAll<HTMLInputElement>('input[name="opcion"]:checked')].map((i) => i.value.toLowerCase());
+        const sel = [...form.querySelectorAll<HTMLInputElement>('input[name="opcion"]:checked')].map((i) => i.value.charAt(0).toLowerCase() + i.value.slice(1));
         texto = sel.length ? `${base}. Me interesa: ${lista(sel)}.` : `${base}.`;
       }
       if (modo === 'perfiles') {

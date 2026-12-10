@@ -1,17 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icono from './Icono.astro';
-import TarjetaSeguro from './TarjetaSeguro.astro';
 import ElegirCobertura from './ElegirCobertura.astro';
-import Aseguradoras from './Aseguradoras.astro';
-import LlamadoFinal from './LlamadoFinal.astro';
-import { site, seguros, mostrar, waLink, type Seguro } from '../data/site';
+import { site, waLink, type Seguro } from '../data/site';
 import type { Cobertura } from '../data/coberturas';
 
 interface Props { grupo: 'personas' | 'empresas'; seguro: Seguro; cobertura: Cobertura; }
 const { grupo, seguro, cobertura } = Astro.props;
 const nombreGrupo = grupo === 'personas' ? 'Personas' : 'Empresas';
-const otros = seguros[grupo].filter((s) => s.slug !== seguro.slug && mostrar(s));
 const migas = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -21,11 +17,6 @@ const migas = {
     { '@type': 'ListItem', position: 3, name: seguro.nombre, item: `${site.url}/${grupo}/${seguro.slug}` },
   ],
 };
-const pasos = [
-  { t: 'Elegís', d: 'El plan o lo que querés cubrir.' },
-  { t: 'Comparamos', d: 'En varias compañías, para que decidas con números.' },
-  { t: 'Te acompañamos', d: 'Desde la póliza hasta el siniestro.' },
-];
 ---
 <Base
   titulo={`${seguro.nombre} | Seguros en Mendoza | Mendoza Broker`}
@@ -35,6 +26,8 @@ const pasos = [
 
   <section class="ps-hero">
     <div class="contenedor">
+      <div class="ps-arriba">
+      <a class="volver" href={`/${grupo}`} data-volver><Icono nombre="arrow" /> Volver a seguros para {nombreGrupo.toLowerCase()}</a>
       <nav class="migas" aria-label="Estás en">
         <ol>
           <li><a href="/">Inicio</a></li>
@@ -42,6 +35,7 @@ const pasos = [
           <li aria-current="page">{seguro.nombre}</li>
         </ol>
       </nav>
+      </div>
       <div class="grilla ps-hero__grilla">
         <div class="ps-hero__texto">
           <p class="rotulo ps-anim">Seguro de {seguro.nombre.toLowerCase()}</p>
@@ -68,38 +62,17 @@ const pasos = [
 
   <slot />
 
-  <section class="seccion ps-pasos" aria-label="Cómo cotizamos">
-    <div class="contenedor">
-      <ol>
-        {pasos.map((p, i) => (
-          <li data-aparecer style={`--retraso:${i * 100}ms`}><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
-        ))}
-      </ol>
+  <section class="ps-cierre">
+    <div class="contenedor ps-cierre__in">
+      <a class="volver volver--grande" href={`/${grupo}`} data-volver><Icono nombre="arrow" /> Ver otros seguros para {nombreGrupo.toLowerCase()}</a>
+      <a class="enlace-flecha" href={waLink('Hola, necesito asesoramiento para elegir un seguro.')} target="_blank" rel="noopener">¿Dudas? Escribinos <Icono nombre="arrow" /></a>
     </div>
   </section>
-
-  <Aseguradoras />
-
-  {otros.length > 0 && (
-    <section class="seccion" aria-labelledby="otros-titulo">
-      <div class="contenedor">
-        <div class="encabezado" data-aparecer>
-          <p class="rotulo">Seguros para {nombreGrupo.toLowerCase()}</p>
-          <h2 id="otros-titulo">Conocé otros seguros</h2>
-        </div>
-        <div class="ps-otros">
-          {otros.map((s, i) => <TarjetaSeguro seguro={s} href={`/${grupo}/${s.slug}`} retraso={i * 70} />)}
-        </div>
-      </div>
-    </section>
-  )}
-
-  <LlamadoFinal mensaje={seguro.mensaje} />
 </Base>
 
 <style>
   .ps-hero { padding-block: var(--s4) clamp(48px, 3rem + 3vw, 96px); }
-  .migas ol { list-style: none; margin: 0 0 clamp(24px, 1.5rem + 2vw, 56px); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.875rem; color: var(--pizarra); }
+  .migas ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.875rem; color: var(--pizarra); }
   .migas li + li::before { content: '/'; margin-right: 8px; color: #b3bdc7; }
   .migas a { text-decoration: none; }
   .migas a:hover { color: var(--marino); text-decoration: underline; }
@@ -115,25 +88,39 @@ const pasos = [
   .ps-hero__ico { position: relative; width: 112px; height: 112px; border-radius: 28px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); display: grid; place-items: center; color: var(--menta); backdrop-filter: blur(6px); animation: ps-subir .8s .2s cubic-bezier(.2, .7, .2, 1) both; }
   .ps-hero__ico :global(svg) { width: 56px; height: 56px; stroke-width: 1.5; }
 
-  .ps-pasos ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
-  .ps-pasos li { display: grid; grid-template-columns: auto 1fr; gap: var(--s2); align-items: start; padding-top: var(--s3); border-top: 2px solid var(--marino); }
-  .ps-pasos li > span { font: 800 2rem/1 var(--f-display); color: var(--verde); }
-  .ps-pasos h3 { font-size: 1.25rem; }
-  .ps-pasos p { color: var(--pizarra); margin-top: 4px; }
 
-  .ps-otros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
-
+  .ps-arriba { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-bottom: clamp(24px, 1.5rem + 2vw, 56px); }
+  .ps-arriba .migas ol { margin: 0; }
+  .volver { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; color: var(--marino); font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: border-color .2s ease, background-color .2s ease; }
+  .volver :global(svg) { width: 18px; height: 18px; transform: scaleX(-1); transition: transform .2s ease; }
+  .volver:hover { border-color: var(--marino); background: var(--niebla); }
+  .volver:hover :global(svg) { transform: scaleX(-1) translateX(3px); }
+  .volver--grande { min-height: 52px; padding: 0 22px 0 16px; font-size: 1rem; }
+  .ps-cierre { padding-block: var(--s8); }
+  .ps-cierre__in { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding-top: var(--s4); border-top: 1px solid var(--linea); }
   .ps-anim { animation: ps-subir .7s var(--d, 0ms) cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes ps-subir { from { opacity: 0; transform: translateY(16px); } }
 
   @media (max-width: 1023px) {
     .ps-hero__texto { grid-column: 1 / -1; }
     .ps-hero__visual { display: none; }
-    .ps-otros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 639px) {
     .ps-hero__acciones .boton { flex: 1 1 100%; }
-    .ps-pasos ol { grid-template-columns: 1fr; gap: var(--s3); }
-    .ps-otros { grid-template-columns: 1fr; gap: 12px; }
+    .ps-arriba .migas { display: none; }
   }
 </style>
+
+<script>
+  // Volver: si vino desde esta misma web, vuelve a donde estaba (con el scroll en su lugar).
+  document.querySelectorAll<HTMLAnchorElement>('[data-volver]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      try {
+        if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch { /* sigue el enlace normal */ }
+    });
+  });
+</script>
