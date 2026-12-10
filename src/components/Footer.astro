@@ -1,0 +1,70 @@
+---
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import { site, seguros, mostrar, waLink } from '../data/site';
+const anio = new Date().getFullYear();
+const personas = seguros.personas.filter(mostrar);
+const empresas = seguros.empresas.filter(mostrar);
+---
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__arriba">
+      <div class="pie__marca">
+        <p class="pie__nombre">Mendoza Broker</p>
+        <p class="pie__lema">{site.lema}</p>
+        <p>Asesoramiento en seguros para personas y empresas.</p>
+        <div class="pie__redes">
+          <a href={site.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram de Mendoza Broker"><Icono nombre="instagram" /></a>
+          <a href={site.redes.facebook} target="_blank" rel="noopener" aria-label="Facebook de Mendoza Broker"><Icono nombre="facebook" /></a>
+        </div>
+      </div>
+      <nav class="pie__col" aria-label="Seguros para personas">
+        <p class="pie__tit">Personas</p>
+        <ul>{personas.map((s) => <li><a href={`/personas/${s.slug}`}>{s.nombre}</a></li>)}</ul>
+      </nav>
+      <nav class="pie__col" aria-label="Seguros para empresas">
+        <p class="pie__tit">Empresas</p>
+        <ul>{empresas.map((s) => <li><a href={`/empresas/${s.slug}`}>{s.nombre}</a></li>)}</ul>
+      </nav>
+      <nav class="pie__col" aria-label="Institucional">
+        <p class="pie__tit">Institucional</p>
+        <ul>
+          <li><a href="/#nosotros">Nosotros</a></li>
+          <li><a href="/#siniestros">Tuve un siniestro</a></li>
+          <li><a href="/#productores">Sumate como productor</a></li>
+          <li><a href="/#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="pie__col">
+        <p class="pie__tit">Contacto</p>
+        <ul>
+          <li>{site.direccion.calle}, {site.direccion.ciudad}</li>
+          <li>{site.direccion.provincia}, Argentina</li>
+          <li><a href={waLink('Hola, quiero hacer una consulta.')} target="_blank" rel="noopener">WhatsApp {site.whatsapp.visible}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__abajo">
+      <p>© {anio} Mendoza Broker. {import.meta.env.DEV && <Pendiente texto="Razón social, matrícula y datos de la SSN a confirmar" />}</p>
+      <p>Hecho en Mendoza</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .pie { background: #0c1f31; color: #a9b7c8; padding-block: var(--s12) var(--s4); font-size: 0.9375rem; }
+  .pie a { text-decoration: none; transition: color .2s ease; }
+  .pie a:hover { color: #fff; }
+  .pie__arriba { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: var(--s5) var(--s4); padding-bottom: var(--s8); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .pie__marca { display: grid; gap: 8px; align-content: start; max-width: 300px; }
+  .pie__nombre { font: 800 1.5rem/1 var(--f-display); color: #fff; letter-spacing: -0.02em; }
+  .pie__lema { color: var(--menta); font-weight: 500; }
+  .pie__redes { display: flex; gap: 8px; margin-top: var(--s2); }
+  .pie__redes a { width: 44px; height: 44px; border-radius: var(--r-sm); border: 1px solid rgba(255, 255, 255, .14); display: grid; place-items: center; }
+  .pie__redes a:hover { background: rgba(255, 255, 255, .08); }
+  .pie__redes :global(svg) { width: 20px; height: 20px; }
+  .pie__tit { font: 700 1rem/1 var(--f-display); color: #fff; margin-bottom: var(--s2); }
+  .pie__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .pie__abajo { display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; padding-top: var(--s3); font-size: 0.8125rem; }
+  @media (max-width: 1023px) { .pie__arriba { grid-template-columns: 1fr 1fr; } .pie__marca { grid-column: 1 / -1; } }
+  @media (max-width: 767px) { .pie { padding-bottom: calc(var(--s4) + 80px); } }
+</style>

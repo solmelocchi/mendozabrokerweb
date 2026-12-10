@@ -1,0 +1,221 @@
+---
+// Parte interactiva de cada página de seguro: elegir plan, armar la cobertura o elegir perfil.
+// Arma el mensaje de WhatsApp con lo que la persona eligió.
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import { waLink, type Seguro } from '../data/site';
+import type { Cobertura } from '../data/coberturas';
+interface Props { seguro: Seguro; cobertura: Cobertura; }
+const { seguro, cobertura: c } = Astro.props;
+const base = seguro.mensaje.replace(/\.$/, '');
+const titulos = { planes: 'Elegí tu plan', armar: 'Marcá lo que querés cubrir', perfiles: '¿Cuál es tu caso?' };
+const bajadas = {
+  planes: 'Tocá un plan para ver qué cubre. Lo cotizamos en varias compañías.',
+  armar: 'Elegí una o varias opciones y te armamos la propuesta.',
+  perfiles: 'Elegí tu perfil y te contamos cómo trabajamos.',
+};
+let inicial = base + '.';
+if (c.modo === 'planes') inicial = `${base} con plan ${c.planes[1].nombre}.`;
+if (c.modo === 'armar') inicial = `${base}. Me interesa: ${c.opciones[0].nombre.toLowerCase()}.`;
+if (c.modo === 'perfiles') inicial = c.perfiles[0].mensaje;
+---
+<section class="seccion elegir" id="elegir" aria-labelledby="elegir-titulo">
+  <div class="contenedor">
+    <div class="encabezado" data-aparecer>
+      <p class="rotulo">Cotizá en un minuto</p>
+      <h2 id="elegir-titulo">{titulos[c.modo]}</h2>
+      <p>{bajadas[c.modo]}</p>
+      {!c.revisado && <Pendiente texto="Opciones generales: revisar con Mendoza Broker" />}
+    </div>
+
+    <form class="elegir__form" data-elegir data-modo={c.modo} data-base={base} onsubmit="return false">
+      {c.modo === 'planes' && (
+        <div class="tabla-planes" data-aparecer>
+          <table>
+            <caption class="sr-only">Qué cubre cada plan</caption>
+            <thead>
+              <tr>
+                <td></td>
+                {c.planes.map((p, i) => (
+                  <th scope="col" data-col={i} class={i === 1 ? 'activo' : ''}>
+                    <label class="plan">
+                      <input type="radio" name="plan" value={p.nombre} checked={i === 1} data-col={i} />
+                      <span class="plan__nombre">{p.nombre}</span>
+                      <span class="plan__bajada">{p.bajada}</span>
+                    </label>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {c.filas.map((f, r) => (
+                <tr>
+                  <th scope="row">{f}</th>
+                  {c.planes.map((p, i) => {
+                    const v = p.cubre[r];
+                    return (
+                      <td data-col={i} class={i === 1 ? 'activo' : ''}>
+                        {v === true && <span class="si"><Icono nombre="check" /><span class="sr-only">Sí</span></span>}
+                        {v === false && <span class="no" aria-label="No">—</span>}
+                        {typeof v === 'string' && <span class="segun">{v}</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {c.modo === 'armar' && (
+        <div class="opciones" data-aparecer>
+          {c.opciones.map((o, i) => (
+            <label class="opcion">
+              <input type="checkbox" name="opcion" value={o.nombre} checked={i === 0} />
+              <span class="opcion__caja">
+                <span class="opcion__ico"><Icono nombre={o.icono} /></span>
+                <span class="opcion__nombre">{o.nombre}</span>
+                <span class="opcion__check" aria-hidden="true"><Icono nombre="check" /></span>
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
+
+      {c.modo === 'perfiles' && (
+        <div class="perfiles" data-aparecer>
+          {c.perfiles.map((p, i) => (
+            <label class="perfil">
+              <input type="radio" name="perfil" value={p.nombre} checked={i === 0} data-mensaje={p.mensaje} />
+              <span class="perfil__caja">
+                <span class="perfil__nombre">{p.nombre}</span>
+                <span class="perfil__bajada">{p.bajada}</span>
+                <span class="perfil__items">{p.items.map((it) => <span><Icono nombre="check" />{it}</span>)}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
+
+      <div class="elegir__pie" data-aparecer>
+        <div class="elegir__msj" aria-live="polite">
+          <span class="elegir__rot">Tu mensaje</span>
+          <p class="burbuja" data-burbuja>{inicial}</p>
+        </div>
+        <div class="elegir__acc">
+          <a class="boton" data-enviar href={waLink(inicial)} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Pedir cotización</a>
+          <p class="elegir__datos"><strong>Te vamos a pedir:</strong> {c.datos.join(' · ')}</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .elegir { background: var(--niebla); }
+  .elegir__form { display: grid; gap: var(--s4); }
+
+  /* Planes */
+  .tabla-planes { overflow-x: auto; background: #fff; border-radius: var(--r-lg); box-shadow: var(--sombra-1); }
+  .tabla-planes table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; }
+  .tabla-planes th, .tabla-planes td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--linea); transition: background-color .25s ease; }
+  .tabla-planes tbody th { text-align: left; font-weight: 500; color: var(--marino); width: 34%; }
+  .tabla-planes tbody tr:last-child > * { border-bottom: 0; }
+  .tabla-planes .activo { background: var(--verde-suave); }
+  .plan { display: grid; gap: 4px; cursor: pointer; padding: 8px 4px; border-radius: var(--r-sm); position: relative; }
+  .plan input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+  .plan__nombre { font: 700 1.0625rem/1.2 var(--f-display); color: var(--marino); }
+  .plan__bajada { font-size: 0.8125rem; color: var(--pizarra); font-weight: 400; }
+  .plan:has(input:checked) .plan__nombre { color: var(--verde); }
+  .plan:has(input:focus-visible) { outline: 3px solid var(--verde); outline-offset: 2px; }
+  thead th { vertical-align: bottom; }
+  thead th.activo { box-shadow: inset 0 3px 0 var(--verde); border-radius: var(--r-sm) var(--r-sm) 0 0; }
+  .si { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--verde); color: #fff; }
+  .si :global(svg) { width: 16px; height: 16px; stroke-width: 2.5; }
+  .no { color: #b3bdc7; font-weight: 600; }
+  .segun { font-size: 0.8125rem; font-weight: 600; color: var(--marino); }
+
+  /* Armar */
+  .opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s2); }
+  .opcion { position: relative; cursor: pointer; }
+  .opcion input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opcion__caja { display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); min-height: 80px; background: #fff; border: 2px solid transparent; border-radius: var(--r-md); box-shadow: var(--sombra-1); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+  .opcion:hover .opcion__caja { transform: translateY(-2px); box-shadow: 0 16px 28px -20px rgba(17, 40, 63, .45); }
+  .opcion__ico { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--verde-suave); color: var(--verde); transition: background-color .2s ease, color .2s ease; }
+  .opcion__ico :global(svg) { width: 24px; height: 24px; }
+  .opcion__nombre { font: 700 1rem/1.3 var(--f-display); color: var(--marino); }
+  .opcion__check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #c9d3dc; display: grid; place-items: center; color: transparent; transition: all .2s ease; }
+  .opcion__check :global(svg) { width: 14px; height: 14px; stroke-width: 3; }
+  .opcion input:checked + .opcion__caja { border-color: var(--verde); }
+  .opcion input:checked + .opcion__caja .opcion__ico { background: var(--verde); color: #fff; }
+  .opcion input:checked + .opcion__caja .opcion__check { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .opcion input:focus-visible + .opcion__caja { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+  /* Perfiles */
+  .perfiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  .perfil { position: relative; cursor: pointer; }
+  .perfil input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .perfil__caja { display: grid; gap: var(--s1); height: 100%; padding: var(--s4); background: #fff; border: 2px solid transparent; border-radius: var(--r-lg); box-shadow: var(--sombra-1); transition: border-color .2s ease, transform .2s ease; }
+  .perfil:hover .perfil__caja { transform: translateY(-2px); }
+  .perfil__nombre { font: 800 1.25rem/1.2 var(--f-display); color: var(--marino); }
+  .perfil__bajada { color: var(--pizarra); }
+  .perfil__items { display: grid; margin-top: var(--s1); }
+  .perfil__items > span { display: flex; gap: 10px; align-items: center; padding-block: 9px; border-top: 1px solid var(--linea); font-size: 0.9375rem; }
+  .perfil__items :global(svg) { width: 18px; height: 18px; color: var(--verde); flex: none; }
+  .perfil input:checked + .perfil__caja { border-color: var(--verde); }
+  .perfil input:checked + .perfil__caja .perfil__nombre { color: var(--verde); }
+  .perfil input:focus-visible + .perfil__caja { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+  /* Pie con mensaje */
+  .elegir__pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: center; background: #fff; border-radius: var(--r-lg); padding: var(--s3) var(--s4); box-shadow: var(--sombra-1); }
+  .elegir__msj { display: grid; gap: 8px; }
+  .elegir__rot { font: 600 0.6875rem/1 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--pizarra); }
+  .burbuja { justify-self: start; background: #dcf3e3; color: #12321f; padding: 10px 14px; border-radius: 14px 14px 14px 4px; font-size: 0.9375rem; line-height: 1.45; }
+  .burbuja.cambio { animation: burbuja .35s ease; }
+  @keyframes burbuja { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+  .elegir__acc { display: grid; gap: 8px; justify-items: end; max-width: 360px; }
+  .elegir__datos { font-size: 0.8125rem; color: var(--pizarra); text-align: right; }
+
+  @media (max-width: 1023px) { .perfiles { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) {
+    .elegir__pie { grid-template-columns: 1fr; padding: var(--s3); }
+    .elegir__acc { justify-items: stretch; max-width: none; }
+    .elegir__datos { text-align: left; }
+    .opciones { grid-template-columns: 1fr; }
+    .tabla-planes { margin-inline: calc(var(--gutter) * -1); border-radius: 0; }
+    .tabla-planes table { min-width: 520px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-elegir]').forEach((form) => {
+    const modo = form.dataset.modo;
+    const base = form.dataset.base ?? '';
+    const burbuja = form.querySelector<HTMLElement>('[data-burbuja]')!;
+    const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
+    const numero = enviar.href.split('?')[0];
+    const lista = (xs: string[]) => xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`;
+
+    const armar = () => {
+      let texto = base + '.';
+      if (modo === 'planes') {
+        const sel = form.querySelector<HTMLInputElement>('input[name="plan"]:checked');
+        texto = `${base} con plan ${sel?.value}.`;
+        const col = sel?.dataset.col;
+        form.querySelectorAll<HTMLElement>('[data-col]').forEach((c) => c.classList.toggle('activo', c.dataset.col === col && c.tagName !== 'INPUT'));
+      }
+      if (modo === 'armar') {
+        const sel = [...form.querySelectorAll<HTMLInputElement>('input[name="opcion"]:checked')].map((i) => i.value.toLowerCase());
+        texto = sel.length ? `${base}. Me interesa: ${lista(sel)}.` : `${base}.`;
+      }
+      if (modo === 'perfiles') {
+        texto = form.querySelector<HTMLInputElement>('input[name="perfil"]:checked')?.dataset.mensaje ?? texto;
+      }
+      burbuja.textContent = texto;
+      burbuja.classList.remove('cambio'); void burbuja.offsetWidth; burbuja.classList.add('cambio');
+      enviar.href = `${numero}?text=${encodeURIComponent(texto)}`;
+    };
+    form.addEventListener('change', armar);
+  });
+</script>

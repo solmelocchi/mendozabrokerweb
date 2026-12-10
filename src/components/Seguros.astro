@@ -1,0 +1,82 @@
+---
+import Icono from './Icono.astro';
+import TarjetaSeguro from './TarjetaSeguro.astro';
+import { seguros, mostrar, waLink } from '../data/site';
+const grupos = [
+  { id: 'personas', titulo: 'Para personas', href: '/personas', items: seguros.personas.filter(mostrar) },
+  { id: 'empresas', titulo: 'Para empresas', href: '/empresas', items: seguros.empresas.filter(mostrar) },
+];
+---
+<section class="seccion" id="seguros" aria-labelledby="seguros-titulo">
+  <div class="contenedor">
+    <div class="seg__cab">
+      <div class="encabezado" data-aparecer>
+        <p class="rotulo">Seguros</p>
+        <h2 id="seguros-titulo">Elegí qué querés proteger</h2>
+        <p>Cada cobertura tiene su página con lo que incluye y lo que necesitás para cotizar.</p>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Tipo de cliente" data-aparecer>
+        {grupos.map((g, i) => (
+          <button role="tab" type="button" id={`tab-${g.id}`} aria-controls={`lista-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.titulo}</button>
+        ))}
+      </div>
+    </div>
+
+    {grupos.map((g, i) => (
+      <div class="seg__lista" role="tabpanel" id={`lista-${g.id}`} aria-labelledby={`tab-${g.id}`} hidden={i !== 0}>
+        {g.items.map((s, j) => <TarjetaSeguro seguro={s} href={`${g.href}/${s.slug}`} retraso={j * 70} />)}
+        <article class="ayuda" data-aparecer style={`--retraso:${g.items.length * 70}ms`}>
+          <h3>¿No sabés cuál necesitás?</h3>
+          <p>Contanos qué querés proteger y te recomendamos la cobertura.</p>
+          <a class="boton boton--blanco boton--chico" href={waLink('Hola, necesito asesoramiento para elegir un seguro.')} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Pedir asesoramiento</a>
+        </article>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .seg__cab { display: flex; justify-content: space-between; align-items: end; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s6); }
+  .seg__cab .encabezado { margin-bottom: 0; }
+  .pestanas { display: inline-flex; padding: 6px; gap: 4px; background: var(--niebla); border-radius: 999px; }
+  .pestanas button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: 0.9375rem; color: var(--pizarra); cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+  .pestanas button[aria-selected='true'] { background: #fff; color: var(--marino); box-shadow: var(--sombra-1); }
+
+  .seg__lista[hidden] { display: none; }
+  .seg__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  @media (max-width: 1023px) { .seg__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+  .ayuda { display: grid; gap: 12px; padding: var(--s4); border-radius: var(--r-lg); background: var(--marino); color: #fff; align-content: center; }
+  .ayuda h3 { color: #fff; }
+  .ayuda p { color: #b9c6d6; margin-bottom: var(--s1); }
+  .ayuda .boton { justify-self: start; position: relative; z-index: 1; }
+  @media (max-width: 639px) {
+    .seg__lista { grid-template-columns: 1fr; gap: 12px; }
+    .ayuda { padding: var(--s3); }
+    .pestanas { width: 100%; }
+    .pestanas button { flex: 1; }
+  }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#seguros [role="tab"]')];
+  const elegir = (tab: HTMLButtonElement) => {
+    tabs.forEach((t) => {
+      const activo = t === tab;
+      t.setAttribute('aria-selected', String(activo));
+      t.tabIndex = activo ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+      panel.hidden = !activo;
+      if (activo) panel.querySelectorAll('[data-aparecer]').forEach((el) => el.classList.add('visible'));
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => elegir(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const sig = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      sig.focus(); elegir(sig);
+    });
+  });
+</script>

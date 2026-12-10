@@ -1,0 +1,6 @@
+---
+// Marca amarilla para datos sin confirmar. Solo aparece en desarrollo.
+interface Props { texto?: string; }
+const { texto = 'Confirmar' } = Astro.props;
+---
+{import.meta.env.DEV && <span class="pendiente" title="Dato sin confirmar: no se publica en la versión final">{texto}</span>}

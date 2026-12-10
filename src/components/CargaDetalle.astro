@@ -1,0 +1,86 @@
+---
+import Icono from './Icono.astro';
+const tramos = [
+  { icono: 'pin', texto: 'Origen' },
+  { icono: 'truck', texto: 'Camión' },
+  { icono: 'globe', texto: 'Barco o avión' },
+  { icono: 'truck', texto: 'Camión' },
+  { icono: 'check', texto: 'Destino final' },
+];
+const pasos = [
+  { titulo: 'Nos pasás los datos', texto: 'Del despacho, por WhatsApp o por mail.' },
+  { titulo: 'Emitimos el certificado', texto: 'Online y con la aseguradora, en 5 minutos.' },
+  { titulo: 'La carga viaja asegurada', texto: 'Y pagás según el esquema financiero acordado.' },
+];
+---
+<section class="seccion fondo-marino carga" aria-labelledby="carga-tramos">
+  <div class="contenedor">
+    <div class="encabezado" data-aparecer>
+      <p class="rotulo">Qué cubrimos</p>
+      <h2 id="carga-tramos">De origen a destino final, en un solo seguro</h2>
+      <p>Todos los tramos multimodales, puerta a puerta.</p>
+    </div>
+    <ol class="tramos" data-aparecer aria-label="Tramos cubiertos">
+      {tramos.map((t, i) => (
+        <li class={i === 0 || i === tramos.length - 1 ? 'tramo tramo--punta' : 'tramo'}>
+          <span class="tramo__ico"><Icono nombre={t.icono} /></span>
+          <span class="tramo__txt">{t.texto}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="datos">
+      <div class="dato" data-aparecer><Icono nombre="clock" /><strong>5 minutos</strong><span>para tener el certificado online, antes de que la carga salga.</span></div>
+      <div class="dato" data-aparecer style="--retraso:100ms"><Icono nombre="wallet" /><strong>Sin costo fijo</strong><span>El seguro se activa cuando hay un despacho.</span></div>
+      <div class="dato" data-aparecer style="--retraso:200ms"><Icono nombre="shield" /><strong>Siniestros a cargo nuestro</strong><span>Los gestionamos con la aseguradora y los liquidadores.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-label="Cómo funciona">
+  <div class="contenedor">
+    <div class="pasos3">
+      <h3 class="pasos3__tit">Tres pasos por cada despacho</h3>
+      <ol>
+        {pasos.map((p, i) => <li data-aparecer style={`--retraso:${i * 100}ms`}><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{p.titulo}</strong><p>{p.texto}</p></div></li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carga { background: radial-gradient(90% 70% at 100% 0%, #1b3d5f 0%, var(--marino) 55%); }
+  .tramos { list-style: none; margin: 0 0 var(--s8); padding: 0; display: flex; justify-content: space-between; position: relative; }
+  .tramos::before { content: ''; position: absolute; left: 32px; right: 32px; top: 31px; border-top: 3px dotted rgba(122, 219, 185, .55); }
+  .tramo { position: relative; display: grid; justify-items: center; gap: 12px; text-align: center; }
+  .tramo__ico { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--marino-2); border: 1px solid rgba(255, 255, 255, .12); color: var(--menta); }
+  .tramo--punta .tramo__ico { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .tramo__ico :global(svg) { width: 28px; height: 28px; }
+  .tramo__txt { font-weight: 600; font-size: 0.9375rem; }
+  .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  .dato { display: grid; gap: 8px; padding: var(--s4); border-radius: var(--r-lg); background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); }
+  .dato :global(svg) { width: 28px; height: 28px; color: var(--menta); margin-bottom: var(--s1); }
+  .dato strong { font: 800 1.75rem/1.1 var(--f-display); letter-spacing: -0.02em; color: #fff; }
+  .dato span { color: #b9c6d6; }
+  .pasos3 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+  .pasos3__tit { grid-column: 1 / span 4; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .pasos3 ol { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  .pasos3 li { display: grid; gap: 8px; }
+  .pasos3 li > span { font: 800 2rem/1 var(--f-display); color: var(--verde); }
+  .pasos3 strong { font: 700 1.125rem/1.3 var(--f-display); color: var(--marino); }
+  .pasos3 p { color: var(--pizarra); margin-top: 4px; }
+  @media (max-width: 1023px) {
+    .datos { grid-template-columns: 1fr; }
+    .pasos3__tit, .pasos3 ol { grid-column: 1 / -1; }
+  }
+  @media (max-width: 639px) {
+    .tramos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: var(--s6); }
+    .tramos::before { left: 10%; right: 10%; top: 23px; }
+    .tramo__ico { width: 48px; height: 48px; }
+    .tramo__ico :global(svg) { width: 22px; height: 22px; }
+    .tramo__txt { font-size: 0.75rem; line-height: 1.3; }
+    .dato { grid-template-columns: 40px 1fr; column-gap: var(--s2); row-gap: 4px; padding: 20px; }
+    .dato :global(svg) { grid-row: span 2; margin: 2px 0 0; }
+    .dato strong { font-size: 1.25rem; }
+    .pasos3 ol { grid-template-columns: 1fr; }
+  }
+</style>

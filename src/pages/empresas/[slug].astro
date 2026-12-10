@@ -1,0 +1,14 @@
+---
+import PaginaSeguro from '../../components/PaginaSeguro.astro';
+import CargaDetalle from '../../components/CargaDetalle.astro';
+import { seguros, mostrar } from '../../data/site';
+import { coberturas } from '../../data/coberturas';
+
+export function getStaticPaths() {
+  return seguros.empresas.filter(mostrar).map((seguro) => ({ params: { slug: seguro.slug }, props: { seguro } }));
+}
+const { seguro } = Astro.props;
+---
+<PaginaSeguro grupo="empresas" seguro={seguro} cobertura={coberturas[seguro.slug]}>
+  {seguro.slug === 'transporte-y-carga' && <CargaDetalle />}
+</PaginaSeguro>

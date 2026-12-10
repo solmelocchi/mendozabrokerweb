@@ -1,0 +1,58 @@
+---
+const pasos = [
+  { titulo: 'Nos contás', texto: 'Qué querés asegurar, por WhatsApp, por teléfono o en la oficina.' },
+  { titulo: 'Comparamos', texto: 'Coberturas y precios entre varias aseguradoras, según lo que necesitás.' },
+  { titulo: 'Contratás', texto: 'Te explicamos con claridad qué cubre tu póliza y qué no.' },
+  { titulo: 'Te acompañamos', texto: 'Si pasa algo, el reclamo lo llevamos nosotros con la compañía.' },
+];
+---
+<section class="seccion como" aria-labelledby="como-titulo">
+  <div class="contenedor">
+    <div class="encabezado" data-aparecer>
+      <p class="rotulo">Cómo trabajamos</p>
+      <h2 id="como-titulo">Del primer mensaje al reclamo resuelto</h2>
+      <p>Un broker trabaja para vos, no para una compañía. Por eso podemos comparar y por eso te acompañamos cuando más lo necesitás.</p>
+    </div>
+    <ol class="pasos" data-pasos>
+      <svg class="pasos__linea" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="5" x2="1000" y2="5" stroke="#7adbb9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" />
+      </svg>
+      {pasos.map((p, i) => (
+        <li class="paso" data-aparecer style={`--retraso:${i * 140}ms`}>
+          <span class="paso__n">{i + 1}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .como { background: var(--niebla); }
+  .pasos { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+  .pasos__linea { position: absolute; top: 23px; left: 24px; right: 24px; width: calc(100% - 48px); height: 10px; clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(.45, .05, .25, 1) .2s; }
+  .pasos.visible .pasos__linea, .js .pasos:not([data-pasos]) .pasos__linea { clip-path: inset(0 0 0 0); }
+  html:not(.js) .pasos__linea { clip-path: none; }
+  .paso { position: relative; display: grid; gap: 12px; align-content: start; }
+  .paso__n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--verde); color: var(--verde); font: 800 1.125rem/1 var(--f-display); margin-bottom: var(--s1); }
+  .paso:last-child .paso__n { background: var(--verde); color: #fff; }
+  .paso p { color: var(--pizarra); }
+  @media (max-width: 1023px) {
+    .pasos { grid-template-columns: 1fr 1fr; row-gap: var(--s5); }
+    .pasos__linea { display: none; }
+  }
+  @media (max-width: 639px) {
+    .pasos { grid-template-columns: 1fr; gap: 0; }
+    .paso { grid-template-columns: 56px 1fr; column-gap: var(--s2); padding-bottom: var(--s4); }
+    .paso__n { grid-row: span 2; margin: 0; }
+    .paso:not(:last-child)::before { content: ''; position: absolute; left: 27px; top: 60px; bottom: 4px; border-left: 3px dotted var(--menta); }
+  }
+</style>
+
+<script>
+  const pasos = document.querySelector('[data-pasos]');
+  if (pasos) {
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { pasos.classList.add('visible'); o.disconnect(); } }, { threshold: 0.4 }).observe(pasos);
+  }
+</script>

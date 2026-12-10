@@ -1,0 +1,47 @@
+---
+import Icono from './Icono.astro';
+import { waLink } from '../data/site';
+---
+<section class="seccion prod" id="productores" aria-labelledby="prod-titulo">
+  <div class="contenedor grilla prod__grilla">
+    <div class="prod__texto" data-aparecer>
+      <p class="rotulo">Productores</p>
+      <h2 id="prod-titulo">¿Sos productor de seguros? Sumate a Mendoza Broker</h2>
+      <p class="prod__bajada">Trabajá con el respaldo de un broker de la región y con un equipo que te acompaña en el día a día.</p>
+      <ul class="prod__lista">
+        <li><span><Icono nombre="compare" /></span><div><h3>Acompañamiento comercial</h3><p>Te acompañamos en tus gestiones comerciales.</p></div></li>
+        <li><span><Icono nombre="building" /></span><div><h3>Oficinas equipadas</h3><p>Un lugar para atender a tus clientes en Luján de Cuyo.</p></div></li>
+      </ul>
+      <a class="boton" href={waLink('Hola, soy productor de seguros y quiero sumarme a Mendoza Broker.')} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Quiero sumarme</a>
+    </div>
+
+    <div class="prod__video" data-aparecer style="--retraso:120ms">
+      <video controls playsinline preload="none" poster="/video/productores-portada.webp" width="1080" height="1920" aria-label="Video: ¿Sos productor de seguros? Unite a Mendoza Broker">
+        <source src="/video/productores.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prod { background: var(--niebla); }
+  .prod__grilla { align-items: center; row-gap: var(--s6); }
+  .prod__texto { grid-column: 2 / span 6; display: grid; gap: var(--s3); justify-items: start; }
+  .prod__bajada { font-size: var(--lead); color: var(--pizarra); line-height: 1.55; }
+  .prod__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); width: 100%; }
+  .prod__lista li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s2); align-items: start; background: #fff; border-radius: var(--r-md); padding: var(--s3); box-shadow: var(--sombra-1); }
+  .prod__lista li > span { width: 48px; height: 48px; border-radius: var(--r-sm); background: var(--verde-suave); color: var(--verde); display: grid; place-items: center; }
+  .prod__lista li > span :global(svg) { width: 24px; height: 24px; }
+  .prod__lista h3 { font-size: 1.125rem; margin-bottom: 2px; }
+  .prod__lista p { color: var(--pizarra); font-size: 0.9375rem; }
+  .prod__video { grid-column: 9 / span 3; justify-self: center; width: 100%; max-width: 320px; }
+  .prod__video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--r-lg); background: var(--marino); box-shadow: var(--sombra-2); object-fit: cover; }
+  @media (max-width: 1023px) {
+    .prod__texto { grid-column: 1 / span 5; }
+    .prod__video { grid-column: 6 / -1; }
+  }
+  @media (max-width: 639px) {
+    .prod__texto, .prod__video { grid-column: 1 / -1; }
+    .prod__video { max-width: 280px; }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import { site, waLink } from '../data/site';
+const pasos = [
+  { titulo: 'Avisanos cuanto antes', texto: 'Por WhatsApp o por teléfono, apenas puedas.' },
+  { titulo: 'Juntá los datos', texto: 'Fotos, lugar y hora, y los datos de las otras personas o vehículos involucrados.' },
+  { titulo: 'Nosotros seguimos el reclamo', texto: 'Lo gestionamos con la aseguradora y te mantenemos al tanto hasta resolverlo.' },
+];
+---
+<section class="seccion" id="siniestros" aria-labelledby="sin-titulo">
+  <div class="contenedor">
+    <div class="sin" data-aparecer>
+      <div class="sin__texto">
+        <p class="rotulo">Siniestros</p>
+        <h2 id="sin-titulo">¿Tuviste un siniestro? No hacés el reclamo solo.</h2>
+        <p class="sin__bajada">Escribinos y te decimos qué hacer y qué datos juntar. Después nos ocupamos nosotros.</p>
+        <div class="sin__acciones">
+          <a class="boton" href={waLink('Hola, tuve un siniestro y necesito ayuda.')} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Avisar por WhatsApp</a>
+          <a class="boton boton--claro" href={`tel:+${site.whatsapp.numero}`}><Icono nombre="phone" /> Llamar</a>
+          {!site.whatsapp.confirmado && <Pendiente texto="Número a confirmar" />}
+        </div>
+        <p class="sin__nota">Si hay personas heridas, llamá primero al 911.</p>
+      </div>
+      <ol class="sin__pasos">
+        {pasos.map((p, i) => (
+          <li><span>{i + 1}</span><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sin { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s6) var(--s3); background: var(--verde-suave); border-radius: var(--r-lg); padding: clamp(32px, 2rem + 3vw, 80px); }
+  .sin__texto { grid-column: 1 / span 6; display: grid; gap: var(--s3); align-content: start; justify-items: start; }
+  .sin__bajada { font-size: var(--lead); color: #3d5247; }
+  .sin__acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .sin__nota { font-size: 0.875rem; color: #3d5247; display: inline-flex; gap: 8px; align-items: center; }
+  .sin__pasos { grid-column: 8 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); align-content: center; }
+  .sin__pasos li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s2); background: #fff; border-radius: var(--r-md); padding: var(--s3); box-shadow: var(--sombra-1); }
+  .sin__pasos li > span { width: 40px; height: 40px; border-radius: 50%; background: var(--marino); color: #fff; display: grid; place-items: center; font: 800 1rem/1 var(--f-display); }
+  .sin__pasos h3 { font-size: 1.125rem; margin-bottom: 4px; }
+  .sin__pasos p { color: var(--pizarra); font-size: 0.9375rem; }
+  @media (max-width: 1023px) { .sin__texto, .sin__pasos { grid-column: 1 / -1; } }
+  @media (max-width: 639px) { .sin { margin-inline: calc(var(--gutter) * -1); border-radius: 0; } .sin__acciones .boton { flex: 1 1 100%; } }
+</style>

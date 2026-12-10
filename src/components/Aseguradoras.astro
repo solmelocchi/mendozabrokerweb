@@ -1,0 +1,43 @@
+---
+import sharp from 'sharp';
+import { fileURLToPath } from 'node:url';
+import { aseguradoras, mostrar } from '../data/site';
+
+// Equilibrio óptico: todos los logos ocupan más o menos la misma superficie,
+// así un logo ancho y uno cuadrado se ven del mismo peso.
+const AREA = 3400; // px² por logo
+const publico = new URL('../../public/', import.meta.url);
+const lista = await Promise.all(aseguradoras.filter(mostrar).map(async (a) => {
+  if (!a.logo) return { ...a, w: 0, h: 0 };
+  const { width = 1, height = 1 } = await sharp(fileURLToPath(new URL('.' + a.logo, publico))).metadata();
+  const ratio = width / height;
+  const w = Math.min(150, Math.round(Math.sqrt(AREA * ratio)));
+  return { ...a, w, h: Math.round(w / ratio) };
+}));
+---
+<section class="aseg" aria-labelledby="aseg-titulo">
+  <div class="contenedor aseg__in">
+    <p class="rotulo aseg__titulo" id="aseg-titulo">Trabajamos con</p>
+    <ul class="aseg__lista">
+      {lista.map((a) => (
+        <li>{a.logo ? <img src={a.logo} alt={a.nombre} width={a.w} height={a.h} style={`width:${a.w}px`} loading="lazy" decoding="async" /> : <span class="aseg__texto">{a.nombre}</span>}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .aseg { border-block: 1px solid var(--linea); background: #fff; }
+  .aseg__in { display: grid; gap: var(--s3); padding-block: var(--s5); justify-items: center; }
+  .aseg__titulo { color: var(--pizarra); }
+  .aseg__lista { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
+  .aseg__lista li { display: grid; place-items: center; height: 72px; }
+  .aseg__lista img { max-width: 100%; height: auto; object-fit: contain; filter: grayscale(1); opacity: .62; mix-blend-mode: multiply; transition: filter .3s ease, opacity .3s ease; }
+  .aseg__lista li:hover img { filter: none; opacity: 1; }
+  .aseg__texto { font: 700 1.0625rem/1 var(--f-display); letter-spacing: -0.02em; color: #8a96a5; }
+  @media (max-width: 1023px) { .aseg__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 639px) {
+    .aseg__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1) var(--s2); }
+    .aseg__lista li { height: 56px; }
+    .aseg__lista img { transform: scale(.8); }
+  }
+</style>

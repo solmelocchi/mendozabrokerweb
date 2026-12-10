@@ -1,0 +1,130 @@
+---
+import Icono from './Icono.astro';
+import { selector, waLink } from '../data/site';
+const inicial = selector[0];
+---
+<section class="hero">
+  <div class="contenedor grilla hero__grilla">
+    <div class="hero__texto">
+      <p class="rotulo hero__anim" style="--d:0ms">Asesores de seguros · Luján de Cuyo, Mendoza</p>
+      <h1 class="hero__anim" style="--d:80ms">Te asesoramos antes. <span>Te acompañamos cuando pasa algo.</span></h1>
+      <p class="hero__bajada hero__anim" style="--d:160ms">Comparamos coberturas entre aseguradoras líderes y, si tenés un siniestro, lo gestionamos nosotros con la compañía hasta resolverlo.</p>
+      <ul class="hero__pruebas hero__anim" style="--d:240ms">
+        <li><Icono nombre="compare" /> Varias aseguradoras, una sola consulta</li>
+        <li><Icono nombre="shield" /> Siniestros acompañados de principio a fin</li>
+        <li><Icono nombre="pin" /> Oficina en Luján de Cuyo</li>
+      </ul>
+      <a class="enlace-flecha hero__anim" style="--d:320ms" href="#seguros">Ver todos los seguros <Icono nombre="arrow" /></a>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__panel" aria-hidden="true">
+        <svg class="hero__ruta" viewBox="0 0 520 560" preserveAspectRatio="none">
+          <defs>
+            <mask id="trazo-ruta"><path class="hero__mascara" pathLength="1" d="M40 520 C 140 470, 90 360, 220 330 S 420 250, 470 60" fill="none" stroke="#fff" stroke-width="10" /></mask>
+          </defs>
+          <path d="M40 520 C 140 470, 90 360, 220 330 S 420 250, 470 60" fill="none" stroke="#7adbb9" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" mask="url(#trazo-ruta)" />
+          <circle cx="40" cy="520" r="9" fill="#11283f" stroke="#7adbb9" stroke-width="3.5" />
+          <circle class="hero__destino" cx="470" cy="60" r="9" fill="#7adbb9" />
+        </svg>
+      </div>
+
+      <form class="cotizador" data-cotizador action={waLink(inicial.mensaje)} method="get" target="_blank">
+        <fieldset>
+          <legend>¿Qué querés asegurar?</legend>
+          <div class="cotizador__chips">
+            {selector.map((op, i) => (
+              <label class="chip">
+                <input type="radio" name="seguro" value={op.id} checked={i === 0} data-mensaje={op.mensaje} data-enlace={op.enlace} data-texto-enlace={op.textoEnlace} />
+                <span>{op.etiqueta}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="cotizador__preview" aria-live="polite">
+          <span class="cotizador__para">Mensaje para Mendoza Broker</span>
+          <p class="burbuja" data-burbuja>{inicial.mensaje}</p>
+        </div>
+
+        <a class="boton cotizador__enviar" data-enviar href={waLink(inicial.mensaje)} target="_blank" rel="noopener">
+          <Icono nombre="whatsapp" /> Enviar por WhatsApp
+        </a>
+        <a class="enlace-flecha cotizador__mas" data-mas href={inicial.enlace}>{inicial.textoEnlace} <Icono nombre="arrow" /></a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(48px, 3rem + 3vw, 112px) clamp(56px, 3rem + 4vw, 128px); position: relative; }
+  .hero__grilla { align-items: center; row-gap: var(--s6); }
+  .hero__texto { grid-column: 1 / span 7; display: grid; gap: var(--s3); justify-items: start; }
+  .hero h1 { font-size: clamp(2.375rem, -0.5rem + 5.2vw, 4.25rem); }
+  .hero h1 span { color: var(--verde); display: block; }
+  .hero__bajada { font-size: var(--lead); color: var(--pizarra); max-width: 34rem; line-height: 1.55; }
+  .hero__pruebas { list-style: none; margin: var(--s1) 0 0; padding: 0; display: grid; gap: 12px; }
+  .hero__pruebas li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+  .hero__pruebas :global(svg) { width: 22px; height: 22px; color: var(--verde); flex: none; }
+
+  .hero__visual { grid-column: 8 / -1; position: relative; min-height: 600px; display: grid; align-items: center; justify-items: start; }
+  /* El bloque marino sale del contenedor y llega hasta el borde derecho de la pantalla */
+  .hero__panel { position: absolute; top: 0; bottom: 0; left: 30%; right: calc((100vw - min(100vw, var(--max) + var(--gutter) * 2)) / -2 - var(--gutter)); background: radial-gradient(120% 80% at 100% 0%, #1d4062 0%, var(--marino) 60%); border-radius: var(--r-lg) 0 0 var(--r-lg); overflow: hidden; }
+  .hero__ruta { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__mascara { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar 2.2s .5s cubic-bezier(.45, .05, .25, 1) forwards; }
+  @keyframes dibujar { to { stroke-dashoffset: 0; } }
+  .hero__destino { transform-origin: 470px 60px; animation: latido 2.4s 2.6s ease-in-out infinite; }
+  @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+  .cotizador { position: relative; z-index: 1; width: min(400px, 100%); background: #fff; border-radius: var(--r-lg); box-shadow: 0 40px 80px -32px rgba(17, 40, 63, .55), 0 0 0 1px rgba(17, 40, 63, .06); padding: var(--s4); display: grid; gap: var(--s3); animation: subir .8s .3s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes subir { from { opacity: 0; transform: translateY(24px); } }
+  .cotizador fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+  .cotizador legend { font: 700 1.25rem/1.2 var(--f-display); color: var(--marino); padding: 0; margin-bottom: var(--s2); letter-spacing: -0.02em; }
+  .cotizador__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linea); background: var(--niebla); font-weight: 600; font-size: 0.9375rem; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+  .chip:hover span { border-color: var(--marino); }
+  .chip input:checked + span { background: var(--marino); color: #fff; border-color: var(--marino); }
+  .chip input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .chip input:active + span { transform: scale(.97); }
+  .cotizador__preview { background: var(--niebla); border-radius: var(--r-md); padding: var(--s2); display: grid; gap: 8px; }
+  .cotizador__para { font: 600 0.6875rem/1 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--pizarra); }
+  .burbuja { justify-self: end; max-width: 92%; background: #dcf3e3; color: #12321f; padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 0.9375rem; line-height: 1.45; box-shadow: 0 1px 1px rgba(0, 0, 0, .06); }
+  .burbuja.cambio { animation: burbuja .35s ease; }
+  @keyframes burbuja { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+  .cotizador__enviar { width: 100%; }
+  .cotizador__mas { justify-self: center; font-size: 0.9375rem; }
+
+  .hero__anim { animation: subir .7s var(--d, 0ms) cubic-bezier(.2, .7, .2, 1) both; }
+
+  @media (max-width: 1023px) {
+    .hero__texto { grid-column: 1 / -1; }
+    .hero__visual { grid-column: 1 / -1; min-height: 0; padding: var(--s6) 0 0; justify-items: center; }
+    .hero__panel { left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1); bottom: 96px; border-radius: 0; }
+    .cotizador { margin-inline: var(--s2); }
+  }
+  @media (max-width: 639px) {
+    .hero__visual { padding-top: var(--s4); }
+    .hero__panel { bottom: 120px; }
+    .cotizador { margin-inline: 0; padding: var(--s3); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-cotizador]').forEach((form) => {
+    const burbuja = form.querySelector<HTMLElement>('[data-burbuja]')!;
+    const enviar = form.querySelector<HTMLAnchorElement>('[data-enviar]')!;
+    const mas = form.querySelector<HTMLAnchorElement>('[data-mas]')!;
+    const base = enviar.href.split('?')[0];
+    form.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      const { mensaje = '', enlace = '/', textoEnlace = '' } = input.dataset;
+      burbuja.textContent = mensaje;
+      burbuja.classList.remove('cambio'); void burbuja.offsetWidth; burbuja.classList.add('cambio');
+      enviar.href = `${base}?text=${encodeURIComponent(mensaje)}`;
+      mas.href = enlace;
+      mas.firstChild!.textContent = `${textoEnlace} `;
+    });
+  });
+</script>

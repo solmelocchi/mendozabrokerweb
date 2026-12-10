@@ -1,0 +1,123 @@
+---
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import { site, seguros, mostrar, waLink } from '../data/site';
+const opciones = [...seguros.personas, ...seguros.empresas].filter(mostrar).map((s) => s.nombre);
+---
+<section class="seccion contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contenedor grilla contacto__grilla">
+    <div class="contacto__texto" data-aparecer>
+      <p class="rotulo">Contacto</p>
+      <h2 id="contacto-titulo">Hablemos de lo que necesitás asegurar</h2>
+      <p class="contacto__bajada">Escribinos por WhatsApp, dejanos tus datos o pasá por la oficina.</p>
+      <ul class="canales">
+        <li>
+          <span class="canal__ico"><Icono nombre="whatsapp" /></span>
+          <div><span class="canal__rot">WhatsApp</span><a href={waLink('Hola, quiero hacer una consulta.')} target="_blank" rel="noopener">{site.whatsapp.visible}</a>{!site.whatsapp.confirmado && <Pendiente />}</div>
+        </li>
+        <li>
+          <span class="canal__ico"><Icono nombre="pin" /></span>
+          <div><span class="canal__rot">Oficina</span><span>{site.direccion.calle}, {site.direccion.ciudad}, {site.direccion.provincia}</span><a class="enlace-flecha" href={site.direccion.mapa} target="_blank" rel="noopener">Cómo llegar <Icono nombre="arrow" /></a></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="formulario" data-formulario data-endpoint={site.formEndpoint} data-wa={site.whatsapp.numero} novalidate>
+      <h3>Dejanos tus datos y te contactamos</h3>
+      <div class="campo">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required />
+        <p class="campo__error" id="f-nombre-error">Escribí tu nombre.</p>
+      </div>
+      <div class="campo">
+        <label for="f-telefono">Teléfono o WhatsApp</label>
+        <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +()\-]{8,}" />
+        <p class="campo__error" id="f-telefono-error">Escribí un teléfono con código de área, por ejemplo 261 555 1234.</p>
+      </div>
+      <div class="campo">
+        <label for="f-seguro">¿Qué querés asegurar?</label>
+        <select id="f-seguro" name="seguro" required>
+          <option value="">Elegí una opción</option>
+          {opciones.map((o) => <option>{o}</option>)}
+          <option>Otro o no sé</option>
+        </select>
+        <p class="campo__error" id="f-seguro-error">Elegí una opción.</p>
+      </div>
+      <div class="campo">
+        <label for="f-mensaje">Mensaje <span>(opcional)</span></label>
+        <textarea id="f-mensaje" name="mensaje" rows="3"></textarea>
+      </div>
+      <button class="boton" type="submit">Quiero que me contacten</button>
+      <p class="formulario__estado" role="status" aria-live="polite" data-estado></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contacto { background: #fff; }
+  .contacto__grilla { align-items: start; row-gap: var(--s6); }
+  .contacto__texto { grid-column: 1 / span 5; display: grid; gap: var(--s3); }
+  .contacto__bajada { font-size: var(--lead); color: var(--pizarra); }
+  .canales { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: var(--s3); }
+  .canales li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s2); align-items: start; }
+  .canales li > div { display: grid; gap: 4px; justify-items: start; }
+  .canal__ico { width: 48px; height: 48px; border-radius: var(--r-sm); background: var(--verde-suave); display: grid; place-items: center; color: var(--verde); }
+  .canal__ico :global(svg) { width: 24px; height: 24px; }
+  .canal__rot { font: 600 0.75rem/1 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--pizarra); }
+  .canales a:not(.enlace-flecha) { font: 700 1.25rem/1.3 var(--f-display); text-decoration: none; }
+  .canales .enlace-flecha { font-size: 0.9375rem; }
+
+  .formulario { grid-column: 7 / -1; background: #fff; border: 1px solid var(--linea); border-radius: var(--r-lg); padding: clamp(24px, 1rem + 2vw, 48px); box-shadow: var(--sombra-2); display: grid; gap: var(--s3); }
+  .formulario h3 { margin-bottom: var(--s1); }
+  .campo { display: grid; gap: 8px; }
+  .campo label { font-weight: 600; font-size: 0.9375rem; }
+  .campo label span { font-weight: 400; color: var(--pizarra); }
+  .campo input, .campo select, .campo textarea { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid #c9d3dc; border-radius: var(--r-sm); background: #fff; font: 400 1rem/1.4 var(--f-texto); color: var(--marino); transition: border-color .2s ease, box-shadow .2s ease; }
+  .campo textarea { resize: vertical; min-height: 96px; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 4px rgba(35, 124, 84, .15); }
+  .campo__error { display: none; color: #b23a3a; font-size: 0.875rem; }
+  .campo.con-error input, .campo.con-error select { border-color: #b23a3a; }
+  .campo.con-error .campo__error { display: block; }
+  .formulario .boton { width: 100%; }
+  .formulario__estado { font-size: 0.9375rem; color: var(--verde); font-weight: 500; }
+  .formulario__estado:empty { display: none; }
+  @media (max-width: 1023px) { .contacto__texto, .formulario { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-formulario]').forEach((form) => {
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const campos = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]')];
+    const validar = (c: HTMLInputElement | HTMLSelectElement) => {
+      const ok = c.checkValidity();
+      c.closest('.campo')?.classList.toggle('con-error', !ok);
+      c.setAttribute('aria-invalid', String(!ok));
+      if (!ok) c.setAttribute('aria-describedby', `${c.id}-error`); else c.removeAttribute('aria-describedby');
+      return ok;
+    };
+    campos.forEach((c) => c.addEventListener('blur', () => validar(c)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const invalidos = campos.filter((c) => !validar(c));
+      if (invalidos.length) { invalidos[0].focus(); return; }
+      const datos = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const endpoint = form.dataset.endpoint;
+      if (endpoint) {
+        try {
+          const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+          if (!r.ok) throw new Error();
+          form.reset();
+          estado.textContent = 'Recibimos tu consulta. Te vamos a contactar a la brevedad.';
+        } catch {
+          estado.textContent = 'No pudimos enviar el formulario. Probá de nuevo o escribinos por WhatsApp.';
+        }
+        return;
+      }
+      // Sin servicio de envío configurado: la consulta sale armada por WhatsApp.
+      const texto = `Hola, soy ${datos.nombre}. Quiero consultar por: ${datos.seguro}.${datos.mensaje ? ` ${datos.mensaje}` : ''} Mi teléfono es ${datos.telefono}.`;
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+      estado.textContent = 'Abrimos WhatsApp con tu consulta lista para enviar.';
+    });
+  });
+</script>

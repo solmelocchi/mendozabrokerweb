@@ -1,0 +1,32 @@
+---
+import Icono from './Icono.astro';
+import { site, waLink } from '../data/site';
+interface Props { titulo?: string; texto?: string; mensaje?: string; }
+const {
+  titulo = '¿Tenés dudas? Escribinos',
+  texto = 'Te respondemos por WhatsApp y te ayudamos a elegir la cobertura que necesitás.',
+  mensaje = 'Hola, quiero hacer una consulta.',
+} = Astro.props;
+---
+<section class="llamado" aria-labelledby="llamado-titulo">
+  <div class="contenedor">
+    <div class="llamado__caja" data-aparecer>
+      <div>
+        <h2 id="llamado-titulo">{titulo}</h2>
+        <p>{texto}</p>
+      </div>
+      <div class="llamado__acciones">
+        <a class="boton" href={waLink(mensaje)} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Escribinos por WhatsApp</a>
+        <a class="boton boton--blanco" href={`tel:+${site.whatsapp.numero}`}><Icono nombre="phone" /> Llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .llamado { padding-block: var(--seccion); }
+  .llamado__caja { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap; background: radial-gradient(90% 120% at 100% 0%, #1d4062 0%, var(--marino) 60%); color: #fff; border-radius: var(--r-lg); padding: clamp(32px, 2rem + 3vw, 72px); }
+  .llamado h2 { color: #fff; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); }
+  .llamado p { color: #b9c6d6; margin-top: var(--s1); font-size: var(--lead); max-width: 40rem; }
+  .llamado__acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 639px) { .llamado__caja { margin-inline: calc(var(--gutter) * -1); border-radius: 0; } .llamado__acciones .boton { flex: 1 1 100%; } }
+</style>

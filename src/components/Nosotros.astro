@@ -1,0 +1,95 @@
+---
+import { Picture } from 'astro:assets';
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import equipo from '../assets/fotos/equipo.jpg';
+import oficina from '../assets/fotos/oficina-atencion.jpg';
+import documentos from '../assets/fotos/asesora-documentos.jpg';
+import escritorio from '../assets/fotos/asesora-escritorio.jpg';
+import { cifras, premio, valores, mostrar } from '../data/site';
+const cifrasVisibles = cifras.filter(mostrar);
+---
+<section class="seccion nos" id="nosotros" aria-labelledby="nos-titulo">
+  <div class="contenedor grilla nos__grilla">
+    <div class="nos__texto" data-aparecer>
+      <p class="rotulo">Nosotros</p>
+      <h2 id="nos-titulo">El valor de la palabra</h2>
+      <p class="nos__bajada">Somos un equipo de asesores de seguros con oficina en Luján de Cuyo. Trabajamos con varias aseguradoras para encontrar la cobertura justa para cada persona y cada empresa, y respondemos cuando hay que hacerla valer.</p>
+      <blockquote class="nos__mision">
+        <p>Acompañamos y asesoramos a nuestros clientes de manera integral, ayudándolos a proteger su patrimonio, planificar sus objetivos financieros y cuidar su salud.</p>
+        <footer>Nuestra misión</footer>
+      </blockquote>
+      <ul class="nos__valores" aria-label="Nuestros valores">
+        {valores.map((v) => <li>{v}</li>)}
+      </ul>
+
+    </div>
+
+    <div class="mosaico">
+      <figure class="mosaico__a" data-aparecer>
+        <Picture src={equipo} formats={['avif', 'webp']} widths={[640, 960, 1400]} sizes="(max-width: 1023px) 100vw, 55vw" alt="El equipo de Mendoza Broker en la oficina de Luján de Cuyo" />
+        <figcaption>El equipo de Mendoza Broker</figcaption>
+      </figure>
+      <figure class="mosaico__d" data-aparecer style="--retraso:80ms">
+        <Picture src={oficina} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 639px) 33vw, 18vw" alt="Atención en la oficina de Mendoza Broker" />
+      </figure>
+      <figure class="mosaico__b" data-aparecer style="--retraso:120ms">
+        <Picture src={escritorio} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 639px) 33vw, 18vw" alt="Asesora de Mendoza Broker trabajando en su escritorio" />
+      </figure>
+      <figure class="mosaico__c" data-aparecer style="--retraso:240ms">
+        <Picture src={documentos} formats={['avif', 'webp']} widths={[400, 700]} sizes="(max-width: 639px) 33vw, 18vw" alt="Asesora de Mendoza Broker revisando documentación" />
+      </figure>
+    </div>
+
+    {(cifrasVisibles.length > 0 || mostrar(premio)) && (
+      <div class="nos__numeros" data-aparecer>
+      {cifrasVisibles.length > 0 && (
+          <dl class="nos__cifras">
+            {cifrasVisibles.map((c) => (
+              <div><dt>{c.texto}{!c.confirmado && <Pendiente />}</dt><dd>{c.valor}</dd></div>
+            ))}
+          </dl>
+        )}
+        {mostrar(premio) && (
+          <p class="nos__premio"><Icono nombre="check" /><span>{premio.texto}{!premio.confirmado && <Pendiente texto="Confirmar año" />}</span></p>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .nos__grilla { align-items: center; row-gap: var(--s6); }
+  .nos__texto { grid-column: 1 / span 5; display: grid; gap: var(--s3); justify-items: start; }
+  .nos__bajada { font-size: var(--lead); color: var(--pizarra); line-height: 1.55; }
+  .nos__mision { margin: 0; padding-left: var(--s3); border-left: 3px solid var(--verde); display: grid; gap: var(--s1); }
+  .nos__mision p { font: 700 clamp(1.125rem, 1rem + .5vw, 1.375rem)/1.4 var(--f-display); letter-spacing: -0.015em; color: var(--marino); }
+  .nos__mision footer { font: 600 0.75rem/1 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--pizarra); }
+  .nos__valores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .nos__valores li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linea); font-size: 0.9375rem; font-weight: 500; }
+  .nos__numeros { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s4); align-items: center; margin-top: var(--s4); padding-top: var(--s5); border-top: 1px solid var(--linea); }
+  .nos__cifras { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  .nos__cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; border-top: 2px solid var(--marino); padding-top: var(--s2); }
+  .nos__cifras dt { font-size: 0.8125rem; color: var(--pizarra); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .nos__cifras dd { margin: 0; font: 800 2.25rem/1 var(--f-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .nos__premio { display: flex; gap: 12px; align-items: start; padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--niebla); }
+  .nos__premio :global(svg) { width: 22px; height: 22px; color: var(--verde); flex: none; margin-top: 2px; }
+
+  .mosaico { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+  .mosaico figure { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--niebla); }
+  .mosaico :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .mosaico figure:hover :global(img) { transform: scale(1.03); }
+  .mosaico__a { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .mosaico__a :global(img) { object-position: 50% 40%; }
+  .mosaico__a figcaption { position: absolute; left: var(--s2); bottom: var(--s2); padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--marino); font-size: 0.8125rem; font-weight: 600; }
+  .mosaico__b, .mosaico__c, .mosaico__d { aspect-ratio: 4 / 5; }
+  .mosaico__d :global(img) { object-position: 62% 50%; }
+  .mosaico__b :global(img) { object-position: 50% 60%; }
+  .mosaico__c :global(img) { object-position: 50% 45%; }
+
+  @media (max-width: 1023px) { .nos__texto, .mosaico { grid-column: 1 / -1; } .nos__numeros { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) {
+    .nos__cifras { grid-template-columns: 1fr; }
+    .mosaico { gap: 12px; }
+  }
+</style>

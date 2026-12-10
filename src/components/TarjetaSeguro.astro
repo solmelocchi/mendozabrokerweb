@@ -1,0 +1,37 @@
+---
+import Icono from './Icono.astro';
+import Pendiente from './Pendiente.astro';
+import type { Seguro } from '../data/site';
+interface Props { seguro: Seguro; href: string; retraso?: number; }
+const { seguro: s, href, retraso = 0 } = Astro.props;
+---
+<article class="tarjeta" data-aparecer style={`--retraso:${retraso}ms`}>
+  <span class="tarjeta__ico"><Icono nombre={s.icono} /></span>
+  <h3><a href={href}>{s.nombre}</a>{!s.confirmado && <Pendiente />}</h3>
+  <p>{s.resumen}</p>
+  <span class="tarjeta__ir" aria-hidden="true">Ver cobertura <Icono nombre="arrow" /></span>
+</article>
+
+<style>
+  .tarjeta { position: relative; display: grid; gap: 12px; align-content: start; padding: var(--s4); border: 1px solid var(--linea); border-radius: var(--r-lg); background: #fff; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+  .tarjeta:hover { border-color: var(--verde); box-shadow: 0 24px 40px -28px rgba(17, 40, 63, .45); transform: translateY(-4px); }
+  .tarjeta__ico { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 14px; background: var(--verde-suave); color: var(--verde); margin-bottom: var(--s1); transition: background-color .25s ease, color .25s ease; }
+  .tarjeta:hover .tarjeta__ico { background: var(--verde); color: #fff; }
+  .tarjeta__ico :global(svg) { width: 28px; height: 28px; }
+  .tarjeta h3 { display: flex; gap: 8px; align-items: center; }
+  .tarjeta h3 a { text-decoration: none; }
+  .tarjeta h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .tarjeta p { color: var(--pizarra); }
+  .tarjeta__ir { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--s1); font-weight: 600; font-size: 0.9375rem; color: var(--verde); }
+  .tarjeta__ir :global(svg) { width: 18px; height: 18px; transition: transform .2s ease; }
+  .tarjeta:hover .tarjeta__ir :global(svg) { transform: translateX(4px); }
+  .tarjeta:has(a:focus-visible) { outline: 3px solid var(--verde); outline-offset: 3px; }
+  .tarjeta a:focus-visible { outline: none; }
+  @media (max-width: 639px) {
+    .tarjeta { grid-template-columns: 48px 1fr; column-gap: var(--s2); row-gap: 4px; padding: 20px; }
+    .tarjeta__ico { width: 48px; height: 48px; margin: 0; grid-row: span 2; }
+    .tarjeta__ico :global(svg) { width: 24px; height: 24px; }
+    .tarjeta p { font-size: 0.9375rem; }
+    .tarjeta__ir { display: none; }
+  }
+</style>

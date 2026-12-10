@@ -1,0 +1,15 @@
+# Direcciones de la web anterior (WordPress) que redirigen a las nuevas.
+/about-us                 /#nosotros                              301
+/about-us/                /#nosotros                              301
+/our-services             /personas                              301
+/our-services/            /personas                              301
+/contact-us               /#contacto                             301
+/contact-us/              /#contacto                             301
+/cotizador                /                                      301
+/cotizador/               /                                      301
+/la-importancia-del-seguro-de-hogar-salvaguardando-tu-bienestar-y-patrimonio/  /personas/hogar  301
+/garantizando-la-movilidad-y-seguridad-la-importancia-del-seguro-para-vehiculos/  /personas/automotores  301
+/preservando-lo-mas-preciado-la-importancia-de-los-seguros-de-salud-y-vida/  /personas/vida-y-salud  301
+/protegiendo-tu-bienestar-personal-la-importancia-de-los-seguros-de-accidentes/  /personas/accidentes-personales  301
+/optimizando-la-operacion-la-necesidad-estrategica-de-seguros-para-empresas-de-transporte-y-carga/  /empresas/transporte-y-carga  301
+/preservando-el-entorno-educativo-la-importancia-de-los-seguros-para-instituciones-educativas/  /empresas/instituciones-educativas  301

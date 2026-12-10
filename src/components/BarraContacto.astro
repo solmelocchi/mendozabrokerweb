@@ -1,0 +1,39 @@
+---
+import Icono from './Icono.astro';
+import { site, waLink } from '../data/site';
+---
+<a class="flotante" href={waLink('Hola, quiero hacer una consulta.')} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" data-flotante>
+  <Icono nombre="whatsapp" />
+  <span>Escribinos</span>
+</a>
+
+<nav class="barra" aria-label="Contacto rápido">
+  <a class="barra__wa" href={waLink('Hola, quiero hacer una consulta.')} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> WhatsApp</a>
+  <a class="barra__tel" href={`tel:+${site.whatsapp.numero}`}><Icono nombre="phone" /> Llamar</a>
+</nav>
+
+<style>
+  .flotante { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 0; height: 60px; padding: 0 18px; border-radius: 999px; background: var(--verde); color: #fff; text-decoration: none; font-weight: 600; box-shadow: 0 16px 32px -12px rgba(17, 40, 63, .55); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .3s ease, transform .3s ease, gap .3s ease, background-color .2s ease; }
+  .flotante :global(svg) { width: 26px; height: 26px; }
+  .flotante span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .3s ease; }
+  .flotante:hover { background: var(--verde-hover); gap: 10px; }
+  .flotante:hover span { max-width: 120px; }
+  .flotante.visible { opacity: 1; transform: none; pointer-events: auto; }
+
+  .barra { display: none; }
+  @media (max-width: 767px) {
+    .flotante { display: none; }
+    .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); border-top: 1px solid var(--linea); }
+    .barra a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: var(--r-sm); font-weight: 600; text-decoration: none; }
+    .barra :global(svg) { width: 22px; height: 22px; }
+    .barra__wa { background: var(--verde); color: #fff; }
+    .barra__tel { border: 1px solid #c9d3dc; color: var(--marino); }
+  }
+</style>
+
+<script>
+  const flotante = document.querySelector('[data-flotante]');
+  const mirar = () => flotante?.classList.toggle('visible', window.scrollY > 640);
+  mirar();
+  window.addEventListener('scroll', mirar, { passive: true });
+</script>
