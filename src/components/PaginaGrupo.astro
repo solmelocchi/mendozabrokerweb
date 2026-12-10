@@ -4,7 +4,7 @@ import Icono from './Icono.astro';
 import TarjetaSeguro from './TarjetaSeguro.astro';
 import Aseguradoras from './Aseguradoras.astro';
 import LlamadoFinal from './LlamadoFinal.astro';
-import { seguros, mostrar, waLink } from '../data/site';
+import { seguros, mostrar, waLink, r } from '../data/site';
 interface Props { grupo: 'personas' | 'empresas'; }
 const { grupo } = Astro.props;
 const textos = {
@@ -16,7 +16,7 @@ const lista = seguros[grupo].filter(mostrar);
 <Base titulo={`${textos.rotulo} en Mendoza | Mendoza Broker`} descripcion={`${textos.descripcion} Asesores de seguros en Luján de Cuyo.`}>
   <section class="pg-hero">
     <div class="contenedor">
-      <nav class="migas" aria-label="Estás en"><ol><li><a href="/">Inicio</a></li><li aria-current="page">{grupo === 'personas' ? 'Personas' : 'Empresas'}</li></ol></nav>
+      <nav class="migas" aria-label="Estás en"><ol><li><a href={r('/')}>Inicio</a></li><li aria-current="page">{grupo === 'personas' ? 'Personas' : 'Empresas'}</li></ol></nav>
       <p class="rotulo pg-anim">{textos.rotulo}</p>
       <h1 class="pg-anim" style="--d:60ms">{textos.titulo}</h1>
       <p class="pg-hero__bajada pg-anim" style="--d:120ms">{textos.bajada}</p>
@@ -25,7 +25,7 @@ const lista = seguros[grupo].filter(mostrar);
 
   <section class="pg-lista" aria-label={textos.rotulo}>
     <div class="contenedor pg-grilla">
-      {lista.map((s, i) => <TarjetaSeguro seguro={s} href={`/${grupo}/${s.slug}`} retraso={i * 60} />)}
+      {lista.map((s, i) => <TarjetaSeguro seguro={s} href={r(`/${grupo}/${s.slug}`)} retraso={i * 60} />)}
       <article class="pg-ayuda" data-aparecer>
         <h2>¿No sabés cuál necesitás?</h2>
         <p>Contanos qué querés proteger y te recomendamos la cobertura.</p>

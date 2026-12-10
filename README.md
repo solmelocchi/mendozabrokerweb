@@ -11,6 +11,10 @@ npm run build    # genera la web final en dist/
 npm run preview  # muestra la versión final
 ```
 
+## Publicación
+
+Cada vez que se sube algo a `main`, el flujo `.github/workflows/publicar.yml` compila la web y la publica en GitHub Pages: https://solmelocchi.github.io/mendozabrokerweb/ (vista previa, marcada para que Google no la indexe). En el repo, *Settings → Pages → Source* tiene que estar en **GitHub Actions**.
+
 ## Dónde está cada cosa
 
 - `src/data/site.ts`: contacto, seguros, aseguradoras, cifras y accesos. Lo que tiene `confirmado: false` se ve en desarrollo con una marca amarilla y no se publica.

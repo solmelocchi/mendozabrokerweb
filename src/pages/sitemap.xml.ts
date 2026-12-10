@@ -3,7 +3,7 @@ import { seguros } from '../data/site';
 
 // Mapa del sitio para Google: solo páginas publicadas (datos confirmados).
 export const GET: APIRoute = ({ site }) => {
-  const base = (site?.toString() ?? 'https://mendozabroker.com.ar/').replace(/\/$/, '');
+  const base = (site?.toString() ?? 'https://mendozabroker.com.ar/').replace(/\/$/, '') + import.meta.env.BASE_URL.replace(/\/$/, '');
   const rutas = [
     '/', '/personas', '/empresas',
     ...seguros.personas.filter((s) => s.confirmado).map((s) => `/personas/${s.slug}`),

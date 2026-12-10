@@ -1,6 +1,6 @@
 ---
 import Icono from './Icono.astro';
-import { waLink } from '../data/site';
+import { waLink, r } from '../data/site';
 ---
 <section class="seccion prod" id="productores" aria-labelledby="prod-titulo">
   <div class="contenedor grilla prod__grilla">
@@ -16,8 +16,8 @@ import { waLink } from '../data/site';
     </div>
 
     <div class="prod__video" data-aparecer style="--retraso:120ms">
-      <video controls playsinline preload="none" poster="/video/productores-portada.webp" width="1080" height="1920" aria-label="Video: ¿Sos productor de seguros? Unite a Mendoza Broker">
-        <source src="/video/productores.mp4" type="video/mp4" />
+      <video controls playsinline preload="none" poster={r('/video/productores-portada.webp')} width="1080" height="1920" aria-label="Video: ¿Sos productor de seguros? Unite a Mendoza Broker">
+        <source src={r('/video/productores.mp4')} type="video/mp4" />
       </video>
     </div>
   </div>

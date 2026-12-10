@@ -1,10 +1,10 @@
 ---
 import Icono from './Icono.astro';
 import TarjetaSeguro from './TarjetaSeguro.astro';
-import { seguros, mostrar, waLink } from '../data/site';
+import { seguros, mostrar, waLink, r } from '../data/site';
 const grupos = [
-  { id: 'personas', titulo: 'Para personas', href: '/personas', items: seguros.personas.filter(mostrar) },
-  { id: 'empresas', titulo: 'Para empresas', href: '/empresas', items: seguros.empresas.filter(mostrar) },
+  { id: 'personas', titulo: 'Para personas', href: r('/personas'), items: seguros.personas.filter(mostrar) },
+  { id: 'empresas', titulo: 'Para empresas', href: r('/empresas'), items: seguros.empresas.filter(mostrar) },
 ];
 ---
 <section class="seccion" id="seguros" aria-labelledby="seguros-titulo">

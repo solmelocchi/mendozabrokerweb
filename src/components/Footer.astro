@@ -1,7 +1,7 @@
 ---
 import Icono from './Icono.astro';
 import Pendiente from './Pendiente.astro';
-import { site, seguros, mostrar, waLink } from '../data/site';
+import { site, seguros, mostrar, waLink, r } from '../data/site';
 const anio = new Date().getFullYear();
 const personas = seguros.personas.filter(mostrar);
 const empresas = seguros.empresas.filter(mostrar);
@@ -20,19 +20,19 @@ const empresas = seguros.empresas.filter(mostrar);
       </div>
       <nav class="pie__col" aria-label="Seguros para personas">
         <p class="pie__tit">Personas</p>
-        <ul>{personas.map((s) => <li><a href={`/personas/${s.slug}`}>{s.nombre}</a></li>)}</ul>
+        <ul>{personas.map((s) => <li><a href={r(`/personas/${s.slug}`)}>{s.nombre}</a></li>)}</ul>
       </nav>
       <nav class="pie__col" aria-label="Seguros para empresas">
         <p class="pie__tit">Empresas</p>
-        <ul>{empresas.map((s) => <li><a href={`/empresas/${s.slug}`}>{s.nombre}</a></li>)}</ul>
+        <ul>{empresas.map((s) => <li><a href={r(`/empresas/${s.slug}`)}>{s.nombre}</a></li>)}</ul>
       </nav>
       <nav class="pie__col" aria-label="Institucional">
         <p class="pie__tit">Institucional</p>
         <ul>
-          <li><a href="/#nosotros">Nosotros</a></li>
-          <li><a href="/#siniestros">Tuve un siniestro</a></li>
-          <li><a href="/#productores">Sumate como productor</a></li>
-          <li><a href="/#contacto">Contacto</a></li>
+          <li><a href={r('/#nosotros')}>Nosotros</a></li>
+          <li><a href={r('/#siniestros')}>Tuve un siniestro</a></li>
+          <li><a href={r('/#productores')}>Sumate como productor</a></li>
+          <li><a href={r('/#contacto')}>Contacto</a></li>
         </ul>
       </nav>
       <div class="pie__col">

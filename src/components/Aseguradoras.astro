@@ -1,7 +1,7 @@
 ---
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
-import { aseguradoras, mostrar } from '../data/site';
+import { aseguradoras, mostrar, r } from '../data/site';
 
 // Equilibrio óptico: todos los logos ocupan más o menos la misma superficie,
 // así un logo ancho y uno cuadrado se ven del mismo peso.
@@ -20,7 +20,7 @@ const lista = await Promise.all(aseguradoras.filter(mostrar).map(async (a) => {
     <p class="rotulo aseg__titulo" id="aseg-titulo">Trabajamos con</p>
     <ul class="aseg__lista">
       {lista.map((a) => (
-        <li>{a.logo ? <img src={a.logo} alt={a.nombre} width={a.w} height={a.h} style={`width:${a.w}px`} loading="lazy" decoding="async" /> : <span class="aseg__texto">{a.nombre}</span>}</li>
+        <li>{a.logo ? <img src={r(a.logo)} alt={a.nombre} width={a.w} height={a.h} style={`width:${a.w}px`} loading="lazy" decoding="async" /> : <span class="aseg__texto">{a.nombre}</span>}</li>
       ))}
     </ul>
   </div>

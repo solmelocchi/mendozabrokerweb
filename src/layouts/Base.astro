@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BarraContacto from '../components/BarraContacto.astro';
-import { site } from '../data/site';
+import { site, r } from '../data/site';
 
 interface Props { titulo?: string; descripcion?: string; }
 const {
@@ -11,6 +11,8 @@ const {
   descripcion = 'Broker de seguros para personas y empresas en Mendoza. Comparamos coberturas entre aseguradoras líderes y te acompañamos en cada siniestro. Auto, hogar, vida, ART y seguro de carga.',
 } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+// En la vista previa de GitHub Pages no queremos que Google indexe una copia de la web.
+const vistaPrevia = process.env.VISTA_PREVIA === '1';
 
 const datosEstructurados = {
   '@context': 'https://schema.org',
@@ -18,7 +20,7 @@ const datosEstructurados = {
   name: site.nombre,
   slogan: site.lema,
   url: site.url,
-  image: new URL('/logo-mendoza-broker.png', Astro.site).toString(),
+  image: new URL(r('/logo-mendoza-broker.png'), Astro.site).toString(),
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.direccion.calle,
@@ -36,11 +38,12 @@ const datosEstructurados = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
+    {vistaPrevia && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonica} />
     <meta name="theme-color" content="#11283f" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={r('/favicon-32.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={r('/favicon-192.png')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={r('/apple-touch-icon.png')} />
     <slot name="head" />
 
     <meta property="og:type" content="website" />

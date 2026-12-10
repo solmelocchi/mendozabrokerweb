@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icono from './Icono.astro';
 import ElegirCobertura from './ElegirCobertura.astro';
-import { site, waLink, type Seguro } from '../data/site';
+import { site, waLink, r, type Seguro } from '../data/site';
 import type { Cobertura } from '../data/coberturas';
 
 interface Props { grupo: 'personas' | 'empresas'; seguro: Seguro; cobertura: Cobertura; }
@@ -27,11 +27,11 @@ const migas = {
   <section class="ps-hero">
     <div class="contenedor">
       <div class="ps-arriba">
-      <a class="volver" href={`/${grupo}`} data-volver><Icono nombre="arrow" /> Volver a seguros para {nombreGrupo.toLowerCase()}</a>
+      <a class="volver" href={r(`/${grupo}`)} data-volver><Icono nombre="arrow" /> Volver a seguros para {nombreGrupo.toLowerCase()}</a>
       <nav class="migas" aria-label="Estás en">
         <ol>
-          <li><a href="/">Inicio</a></li>
-          <li><a href={`/${grupo}`}>{nombreGrupo}</a></li>
+          <li><a href={r('/')}>Inicio</a></li>
+          <li><a href={r(`/${grupo}`)}>{nombreGrupo}</a></li>
           <li aria-current="page">{seguro.nombre}</li>
         </ol>
       </nav>
@@ -64,7 +64,7 @@ const migas = {
 
   <section class="ps-cierre">
     <div class="contenedor ps-cierre__in">
-      <a class="volver volver--grande" href={`/${grupo}`} data-volver><Icono nombre="arrow" /> Ver otros seguros para {nombreGrupo.toLowerCase()}</a>
+      <a class="volver volver--grande" href={r(`/${grupo}`)} data-volver><Icono nombre="arrow" /> Ver otros seguros para {nombreGrupo.toLowerCase()}</a>
       <a class="enlace-flecha" href={waLink('Hola, necesito asesoramiento para elegir un seguro.')} target="_blank" rel="noopener">¿Dudas? Escribinos <Icono nombre="arrow" /></a>
     </div>
   </section>

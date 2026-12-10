@@ -1,11 +1,11 @@
 ---
 import Icono from './Icono.astro';
 import Pendiente from './Pendiente.astro';
-import { site, seguros, accesos, mostrar, waLink } from '../data/site';
+import { site, seguros, accesos, mostrar, waLink, r } from '../data/site';
 
 const grupos = [
-  { id: 'personas', titulo: 'Personas', bajada: 'Para vos y tu familia', href: '/personas', items: seguros.personas.filter(mostrar) },
-  { id: 'empresas', titulo: 'Empresas', bajada: 'Para empresas, comercios e instituciones', href: '/empresas', items: seguros.empresas.filter(mostrar) },
+  { id: 'personas', titulo: 'Personas', bajada: 'Para vos y tu familia', href: r('/personas'), items: seguros.personas.filter(mostrar) },
+  { id: 'empresas', titulo: 'Empresas', bajada: 'Para empresas, comercios e instituciones', href: r('/empresas'), items: seguros.empresas.filter(mostrar) },
 ];
 const accesosVisibles = accesos.filter(mostrar);
 ---
@@ -24,8 +24,8 @@ const accesosVisibles = accesos.filter(mostrar);
 
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera__in">
-    <a class="marca" href="/" aria-label="Mendoza Broker, ir al inicio">
-      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker, Asesores de Seguros" width="498" height="95" />
+    <a class="marca" href={r('/')} aria-label="Mendoza Broker, ir al inicio">
+      <img src={r('/logo-mendoza-broker.png')} alt="Mendoza Broker, Asesores de Seguros" width="498" height="95" />
     </a>
 
     <nav class="menu" aria-label="Principal">
@@ -53,8 +53,8 @@ const accesosVisibles = accesos.filter(mostrar);
             </div>
           </li>
         ))}
-        <li><a class="menu__boton" href="/#nosotros">Nosotros</a></li>
-        <li><a class="menu__boton" href="/#contacto">Contacto</a></li>
+        <li><a class="menu__boton" href={r('/#nosotros')}>Nosotros</a></li>
+        <li><a class="menu__boton" href={r('/#contacto')}>Contacto</a></li>
       </ul>
     </nav>
 
@@ -72,7 +72,7 @@ const accesosVisibles = accesos.filter(mostrar);
   <div class="movil__fondo" data-cerrar-menu></div>
   <div class="movil__hoja" role="dialog" aria-modal="true" aria-label="Menú">
     <div class="movil__cab">
-      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker" width="498" height="95" />
+      <img src={r('/logo-mendoza-broker.png')} alt="Mendoza Broker" width="498" height="95" />
       <button class="hamburguesa" type="button" aria-label="Cerrar menú" data-cerrar-menu><Icono nombre="close" /></button>
     </div>
     <div class="movil__cuerpo">
@@ -87,8 +87,8 @@ const accesosVisibles = accesos.filter(mostrar);
           </ul>
         </details>
       ))}
-      <a class="movil__link" href="/#nosotros">Nosotros</a>
-      <a class="movil__link" href="/#contacto">Contacto</a>
+      <a class="movil__link" href={r('/#nosotros')}>Nosotros</a>
+      <a class="movil__link" href={r('/#contacto')}>Contacto</a>
       <div class="movil__accesos">
         {accesosVisibles.map((a) => <a href={a.href}>{a.texto}{!a.confirmado && <Pendiente />}</a>)}
       </div>

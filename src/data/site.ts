@@ -4,6 +4,10 @@
 
 export const mostrar = (item: { confirmado: boolean }) => item.confirmado || import.meta.env.DEV;
 
+// Rutas internas: agrega la base del sitio (por ejemplo /mendozabrokerweb en GitHub Pages).
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const r = (ruta: string) => (/^(https?:|mailto:|tel:)/.test(ruta) ? ruta : BASE + ruta);
+
 export const site = {
   nombre: 'Mendoza Broker',
   bajada: 'Asesores de Seguros',
@@ -56,11 +60,11 @@ export const seguros: { personas: Seguro[]; empresas: Seguro[] } = {
 
 // Opciones del selector del inicio: cada una arma su propio mensaje de WhatsApp.
 export const selector = [
-  { id: 'auto', etiqueta: 'Mi auto', mensaje: 'Hola, quiero cotizar el seguro de mi auto.', enlace: '/personas/automotores', textoEnlace: 'Ver coberturas para autos' },
-  { id: 'casa', etiqueta: 'Mi casa', mensaje: 'Hola, quiero cotizar un seguro de hogar.', enlace: '/personas/hogar', textoEnlace: 'Ver coberturas de hogar' },
-  { id: 'vida', etiqueta: 'Vida y salud', mensaje: 'Hola, quiero consultar por un seguro de vida o salud.', enlace: '/personas/vida-y-salud', textoEnlace: 'Ver seguros de vida y salud' },
-  { id: 'empresa', etiqueta: 'Mi empresa', mensaje: 'Hola, quiero asesoramiento en seguros para mi empresa.', enlace: '/empresas', textoEnlace: 'Ver seguros para empresas' },
-  { id: 'carga', etiqueta: 'Una carga', mensaje: 'Hola, quiero cotizar un seguro de carga.', enlace: '/empresas/transporte-y-carga', textoEnlace: 'Ver el seguro de carga' },
+  { id: 'auto', etiqueta: 'Mi auto', mensaje: 'Hola, quiero cotizar el seguro de mi auto.', enlace: r('/personas/automotores'), textoEnlace: 'Ver coberturas para autos' },
+  { id: 'casa', etiqueta: 'Mi casa', mensaje: 'Hola, quiero cotizar un seguro de hogar.', enlace: r('/personas/hogar'), textoEnlace: 'Ver coberturas de hogar' },
+  { id: 'vida', etiqueta: 'Vida y salud', mensaje: 'Hola, quiero consultar por un seguro de vida o salud.', enlace: r('/personas/vida-y-salud'), textoEnlace: 'Ver seguros de vida y salud' },
+  { id: 'empresa', etiqueta: 'Mi empresa', mensaje: 'Hola, quiero asesoramiento en seguros para mi empresa.', enlace: r('/empresas'), textoEnlace: 'Ver seguros para empresas' },
+  { id: 'carga', etiqueta: 'Una carga', mensaje: 'Hola, quiero cotizar un seguro de carga.', enlace: r('/empresas/transporte-y-carga'), textoEnlace: 'Ver el seguro de carga' },
 ];
 
 // Logos: de la web anterior y los que pasó Mendoza Broker.
@@ -95,7 +99,7 @@ export const valores = ['Honestidad', 'Excelencia', 'Profesionalismo', 'Compromi
 
 // Accesos secundarios: se publican cuando se confirme cómo funciona cada canal.
 export const accesos = [
-  { texto: 'Tuve un siniestro', href: '/#siniestros', confirmado: true },
-  { texto: 'Soy cliente', href: '/#contacto', confirmado: true },
-  { texto: 'Soy productor', href: '/#productores', confirmado: true },
+  { texto: 'Tuve un siniestro', href: r('/#siniestros'), confirmado: true },
+  { texto: 'Soy cliente', href: r('/#contacto'), confirmado: true },
+  { texto: 'Soy productor', href: r('/#productores'), confirmado: true },
 ];
