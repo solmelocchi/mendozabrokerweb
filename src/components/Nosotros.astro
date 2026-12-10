@@ -46,12 +46,12 @@ const cifrasVisibles = cifras.filter(mostrar);
       {cifrasVisibles.length > 0 && (
           <dl class="nos__cifras">
             {cifrasVisibles.map((c) => (
-              <div><dt>{c.texto}{!c.confirmado && <Pendiente />}</dt><dd>{c.valor}</dd></div>
+              <div><dt>{c.texto}{!c.confirmado && <Pendiente />}</dt><dd data-contar={c.numero} data-prefijo={c.prefijo}>{c.prefijo}{c.numero.toLocaleString('es-AR')}</dd></div>
             ))}
           </dl>
         )}
         {mostrar(premio) && (
-          <p class="nos__premio"><Icono nombre="check" /><span>{premio.texto}{!premio.confirmado && <Pendiente texto="Confirmar año" />}</span></p>
+          <p class="nos__premio"><Icono nombre="check" /><span>{premio.texto}{!premio.confirmado && <Pendiente />}</span></p>
         )}
       </div>
     )}
@@ -93,3 +93,31 @@ const cifrasVisibles = cifras.filter(mostrar);
     .mosaico { gap: 12px; }
   }
 </style>
+
+<script>
+  // Conteo de las cifras: arrancan en 0 y suben hasta el valor real cuando entran en pantalla.
+  // Sin JavaScript o con movimiento reducido se ve directamente el número final.
+  const cifras = document.querySelectorAll<HTMLElement>('[data-contar]');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const formato = (n: number, prefijo: string) => prefijo + Math.round(n).toLocaleString('es-AR');
+  if (!reducir && cifras.length) {
+    cifras.forEach((el) => { el.textContent = formato(0, el.dataset.prefijo ?? ''); });
+    const contar = (el: HTMLElement) => {
+      const fin = Number(el.dataset.contar);
+      const prefijo = el.dataset.prefijo ?? '';
+      const dur = 1800;
+      const t0 = performance.now();
+      const paso = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const suave = 1 - Math.pow(1 - p, 4);
+        el.textContent = formato(fin * suave, prefijo);
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) { contar(e.target as HTMLElement); obs.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    cifras.forEach((el) => obs.observe(el));
+  }
+</script>

@@ -25,7 +25,7 @@ const accesosVisibles = accesos.filter(mostrar);
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera__in">
     <a class="marca" href="/" aria-label="Mendoza Broker, ir al inicio">
-      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker, Asesores de Seguros" width="283" height="97" />
+      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker, Asesores de Seguros" width="641" height="146" />
     </a>
 
     <nav class="menu" aria-label="Principal">
@@ -72,7 +72,7 @@ const accesosVisibles = accesos.filter(mostrar);
   <div class="movil__fondo" data-cerrar-menu></div>
   <div class="movil__hoja" role="dialog" aria-modal="true" aria-label="Menú">
     <div class="movil__cab">
-      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker" width="283" height="97" />
+      <img src="/logo-mendoza-broker.png" alt="Mendoza Broker" width="641" height="146" />
       <button class="hamburguesa" type="button" aria-label="Cerrar menú" data-cerrar-menu><Icono nombre="close" /></button>
     </div>
     <div class="movil__cuerpo">
@@ -117,7 +117,7 @@ const accesosVisibles = accesos.filter(mostrar);
   .cabecera { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid transparent; transition: border-color .3s ease, box-shadow .3s ease; }
   .cabecera.con-sombra { border-bottom-color: var(--linea); box-shadow: 0 8px 24px -20px rgba(17, 40, 63, .5); }
   .cabecera__in { display: flex; align-items: center; gap: var(--s4); min-height: var(--header-h); }
-  .marca img { height: 52px; width: auto; margin-left: -6px; }
+  .marca img { height: 50px; width: auto; }
   .menu { margin-left: auto; }
   .menu__lista { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .menu__item { position: relative; }
@@ -145,7 +145,7 @@ const accesosVisibles = accesos.filter(mostrar);
   @media (max-width: 1023px) {
     .menu, .cabecera__cta { display: none; }
     .hamburguesa { display: grid; margin-left: auto; }
-    .marca img { height: 38px; }
+    .marca img { height: 40px; }
     .cabecera__in { min-height: 68px; }
   }
 

@@ -79,16 +79,16 @@ export const aseguradoras = [
   { nombre: 'Woranz', logo: '/aseguradoras/woranz.png', confirmado: true },
 ];
 
-// Cifras de la web anterior (febrero de 2024) y de las presentaciones. Todas sin confirmar.
+// Cifras confirmadas por Mendoza Broker. `numero` es lo que cuenta la animación.
 export const cifras = [
-  { valor: '+25', texto: 'años asesorando a personas y empresas', confirmado: false },
-  { valor: '683', texto: 'empresas aseguradas', confirmado: false },
-  { valor: '2.886', texto: 'siniestros atendidos', confirmado: false },
+  { prefijo: '+', numero: 25, texto: 'años asesorando a personas y empresas', confirmado: true },
+  { prefijo: '', numero: 683, texto: 'empresas aseguradas', confirmado: true },
+  { prefijo: '', numero: 2886, texto: 'siniestros atendidos', confirmado: true },
 ];
 
 export const premio = {
   texto: 'Primer premio de Sancor Seguros al mayor crecimiento trimestral de la Región Cuyo.',
-  confirmado: false,
+  confirmado: true,
 };
 
 export const valores = ['Honestidad', 'Excelencia', 'Profesionalismo', 'Compromiso', 'Lealtad', 'Mejora continua'];
