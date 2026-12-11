@@ -10,7 +10,9 @@ const empresas = seguros.empresas.filter(mostrar);
   <div class="contenedor">
     <div class="pie__arriba">
       <div class="pie__marca">
-        <p class="pie__nombre">Mendoza Broker</p>
+        <a class="pie__logo" href={r('/')} aria-label="Mendoza Broker, ir al inicio">
+          <img src={r('/logo-mendoza-broker-claro.png')} alt="Mendoza Broker, Asesores de Seguros" width="498" height="95" loading="lazy" decoding="async" />
+        </a>
         <p class="pie__lema">{site.lema}</p>
         <p>Asesoramiento en seguros para personas y empresas.</p>
         <div class="pie__redes">
@@ -56,7 +58,8 @@ const empresas = seguros.empresas.filter(mostrar);
   .pie a:hover { color: #fff; }
   .pie__arriba { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: var(--s5) var(--s4); padding-bottom: var(--s8); border-bottom: 1px solid rgba(255, 255, 255, .1); }
   .pie__marca { display: grid; gap: 8px; align-content: start; max-width: 300px; }
-  .pie__nombre { font: 800 1.5rem/1 var(--f-display); color: #fff; letter-spacing: -0.02em; }
+  .pie__logo { display: inline-block; margin-bottom: var(--s1); }
+  .pie__logo img { width: 240px; max-width: 100%; height: auto; }
   .pie__lema { color: var(--menta); font-weight: 500; }
   .pie__redes { display: flex; gap: 8px; margin-top: var(--s2); }
   .pie__redes a { width: 44px; height: 44px; border-radius: var(--r-sm); border: 1px solid rgba(255, 255, 255, .14); display: grid; place-items: center; }
